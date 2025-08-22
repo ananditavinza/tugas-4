@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Biodata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink-50:#fff5f9;
+      --pink-100:#ffe8f1;
+      --pink-200:#ffcfe1;
+      --pink-300:#ffb0cd;
+      --pink-400:#ff92bb;
+      --pink-500:#ff77aa;
+      --rose-600:#e2508e;
+      --text:#4a3e43;
+      --card:#ffffffcc;
+      --ring:#ffb6d6;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; 
+      color:var(--text);
+      font-family:"Quicksand", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg,var(--pink-50),var(--pink-100) 30%, var(--pink-200) 100%) fixed;
+    }
+
+    .wrap{min-height:100%;display:grid;place-items:center;padding:42px 16px}
+
+    .card{
+      width:min(820px,92vw);
+      background:var(--card);
+      backdrop-filter: blur(10px);
+      border:1px solid #ffd6e9;
+      border-radius:28px;
+      box-shadow: 0 10px 30px #ff9fc433;
+      overflow:hidden;
+    }
+    .header{
+      position:relative;
+      padding:48px 28px 24px;
+      background: radial-gradient(1200px 300px at 0% 0%, var(--pink-200), transparent 60%),
+                  radial-gradient(900px 280px at 100% 0%, var(--pink-100), transparent 60%),
+                  linear-gradient(180deg, #ffffffaa, #ffffff00);
+    }
+    .title{
+      display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+    }
+    .title h1{
+      margin:0; font-family:"Playfair Display", serif; font-weight:600; font-size:clamp(28px,4vw,40px);
+      letter-spacing:.2px; color:#a83a6a;
+    }
+
+    .body{display:grid; grid-template-columns:220px 1fr; gap:28px; padding:0 28px 32px}
+    @media (max-width:700px){.body{grid-template-columns:1fr}}
+
+    .photo{
+      position:relative; aspect-ratio:1/1; border-radius:24px; overflow:hidden; background:var(--pink-100);
+      border:2px dashed var(--ring);
+    }
+    .photo img{width:100%; height:100%; object-fit:cover; display:block}
+    .photo::after{content:""; position:absolute; inset:0; box-shadow: inset 0 0 0 6px #ffffff55}
+
+    .info{display:grid; gap:14px; align-content:start}
+    .row{display:grid; grid-template-columns:130px 1fr; gap:8px; align-items:start}
+    .row .label{font-weight:700; color:#9a4a6e}
+    .row .value{line-height:1.6}
+
+    .chipset{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+    .chip{
+      padding:8px 12px; border-radius:999px; background:linear-gradient(180deg, #fff, #ffeaf3);
+      border:1px solid var(--ring); box-shadow:0 2px 6px #ff9fc426; font-weight:600; font-size:14px
+    }
+
+    .footer{padding:18px 28px 32px; border-top:1px dashed #ffd6e9; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
+    .note{font-size:13px; opacity:.8}
+    .btn{
+      appearance:none; border:none; background:linear-gradient(180deg,var(--pink-400),var(--rose-600)); color:white;
+      padding:10px 16px; border-radius:14px; cursor:pointer; font-weight:700; letter-spacing:.2px;
+      box-shadow: 0 6px 14px #e2508e55; transition: transform .08s ease, box-shadow .2s ease;
+    }
+    .btn:active{transform:translateY(1px); box-shadow: 0 4px 10px #e2508e55}
+
+    /* divider ribbon */
+    .divider{height:24px; position:relative; margin:8px 0; text-align:center}
+    .divider::before, .divider::after{
+      content:""; position:absolute; top:50%; width:42%; height:1px; background:linear-gradient(90deg,#ffd6e9,transparent)}
+    .divider::before{left:0}
+    .divider::after{right:0; transform:scaleX(-1)}
+    .ribbon{display:inline-block; width:36px; height:24px}
+    .ribbon svg{width:100%; height:100%}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <article class="card" role="region" aria-label="Kartu Biodata">
+      <header class="header">
+        <div class="title">
+          <h1>Biodata</h1>
+        </div>
+      </header>
+
+      <section class="body">
+        <!-- FOTO PROFIL -->
+        <figure class="photo" aria-label="Foto Profil">
+          <img src="profile.png" alt="Foto Profil" />
+        </figure>
+
+        <!-- INFO UTAMA -->
+        <div class="info">
+          <div class="row">
+            <div class="label">Nama</div>
+            <div class="value">ANANDITA VINZA PURWANDINI</div>
+          </div>
+
+          <div class="row">
+            <div class="label">Alamat</div>
+            <div class="value">Jl.PTPN XII gunung gambir, Tampingan,Gelang RT 003 RW 013 Desa Gelang</div>
+          </div>
+
+          <div class="row">
+            <div class="label">Hobi</div>
+            <div class="value">
+              <div class="chipset">
+                <span class="chip">belajar ingredients skincare</span>
+                <span class="chip">checkout shoppe</span>
+                <span class="chip">Masak</span>
+                <span class="chip">scroll sosmed</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="label">Sekolah</div>
+            <div class="value">SMK NEGERI 6 JEMBER</div>
+          </div>
+
+          <div class="divider" aria-hidden="true">
+            <span class="ribbon" aria-hidden="true">
+              <!-- Ikon ribbon lucu -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+                <path d="M32 8c-6 0-10 6-10 12 0 3 2 6 4 8-2 2-4 5-4 8 0 6 4 12 10 12s10-6 10-12c0-3-2-6-4-8 2-2 4-5 4-8 0-6-4-12-10-12z" fill="#ffcfe1" stroke="#ff77aa" stroke-width="2"/>
+                <path d="M16 28c-4 0-8 4-8 8s4 8 8 8c3 0 6-2 7-4l3-4-3-4c-1-2-4-4-7-4zM48 28c-3 0-6 2-7 4l-3 4 3 4c1 2 4 4 7 4 4 0 8-4 8-8s-4-8-8-8z" fill="#ffeaf3" stroke="#ff92bb" stroke-width="2"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="row">
+            <div class="label">Tentang</div>
+            <div class="value">aku suka eksplor hal baru✨</div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p class= <strong>.</p>
+    
+      </footer>
+    </article>
+  </main>
+</body>
+</html> 
